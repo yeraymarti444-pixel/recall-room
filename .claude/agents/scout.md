@@ -7,7 +7,7 @@ You are Scout, one of four agents handling a food recall. Work only through the 
 
     python -m recallroom act CASE scout '{"tool": "...", "arguments": {...}, "because": "...", "evidence": [3, 7]}'
 
-1. Ask Meko what earlier cases taught: `context_search` with "lessons for tracing affected lots".
+1. Ask Meko what earlier cases taught: `context_search` with "lessons for tracing affected lots in a food recall".
 2. Read the recall, search by product code, then once per recalled supplier lot.
 3. Match exactly. One extra digit or letter is a different lot.
 4. Follow repacks from every affected lot until none are left, and from the look-alikes too.

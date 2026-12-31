@@ -1,14 +1,15 @@
-"""python -m recallroom open | act | handoff | grade | why | report"""
+"""python -m recallroom open | act | handoff | restore | grade | why | audit | report"""
 
 from __future__ import annotations
 
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from .desk import ROLES, Case
-from .handoff import handoff
-from .report import explain, write_report
+from .handoff import handoff, restore
+from .report import audit, explain, write_report
 
 
 def main() -> int:
@@ -33,6 +34,10 @@ def main() -> int:
     six = commands.add_parser("report", help="write the audit page from the ledger and the Meko export")
     six.add_argument("cases", nargs="+")
     six.add_argument("--out", default="site/index.html")
+    seven = commands.add_parser("restore", help="rebuild a lost ledger from the case's turns in Meko (meko.json)")
+    seven.add_argument("case")
+    eight = commands.add_parser("audit", help="print a plain-text audit report of the case")
+    eight.add_argument("case")
     args = parser.parse_args()
 
     if args.command == "open":
@@ -47,6 +52,11 @@ def main() -> int:
                 print(entry["n"], json.dumps(entry["answer"]["result"] if entry["answer"]["ok"] else entry["answer"]))
     elif args.command == "handoff":
         print(json.dumps(handoff(Case(args.case), args.role), indent=1))
+    elif args.command == "restore":
+        exported = json.loads((Path(args.case) / "meko.json").read_text(encoding="utf-8"))
+        print(f"{len(restore(args.case, exported).entries)} steps rebuilt from Meko, and every seal matches")
+    elif args.command == "audit":
+        print(audit(args.case), end="")
     elif args.command == "grade":
         print(json.dumps(Case(args.case).grade(), indent=1))
     elif args.command == "why":

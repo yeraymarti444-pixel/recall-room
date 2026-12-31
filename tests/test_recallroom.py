@@ -4,9 +4,10 @@ import shutil
 import pytest
 
 from recallroom.desk import Case
-from recallroom.report import compare, explain, summary
+from recallroom.handoff import restore
+from recallroom.report import audit, compare, explain, summary
 
-RUNS = [f"runs/case-{n}" for n in (1, 2, 3, 4)]
+RUNS = [f"runs/case-{n}" for n in (1, 2, 3, 4, 5)]
 
 
 @pytest.fixture
@@ -17,7 +18,7 @@ def case(tmp_path):
 @pytest.mark.parametrize("run", RUNS)
 def test_saved_runs_replay_to_a_pass_and_agree_with_meko(run):
     s = summary(run)
-    assert s["grade"]["passed"] and s["differences"] == [] and len(s["decisions"]) >= 18
+    assert s["grade"]["passed"] and s["differences"] == [] and len(s["decisions"]) >= 17
 
 
 def test_a_role_cannot_use_another_roles_tools(case):
@@ -61,6 +62,32 @@ def test_a_changed_meko_trace_is_reported():
     assert compare(case, export) == ["decision 38: Meko's wording does not match the ledger"]
     del export["messages"][3]
     assert "decision 71: missing from Meko" in compare(case, export)
+
+
+def test_a_lost_ledger_comes_back_from_meko(tmp_path):
+    (tmp_path / "case.json").write_text(json.dumps({"level": "hard", "seed": 23}))
+    export = json.loads(open(RUNS[4] + "/meko.json").read())
+    half = {**export, "messages": export["messages"][:2]}
+    assert len(restore(tmp_path, half).entries) == 31
+    assert (tmp_path / "ledger.jsonl").read_text().splitlines() == open(RUNS[4] + "/ledger.jsonl").read().splitlines()[:31]
+    with pytest.raises(ValueError, match="still has its ledger"):
+        restore(tmp_path, half)
+
+
+def test_a_changed_or_partial_trace_is_not_restored(tmp_path):
+    (tmp_path / "case.json").write_text(json.dumps({"level": "hard", "seed": 23}))
+    export = json.loads(open(RUNS[4] + "/meko.json").read())
+    with pytest.raises(ValueError, match="every step"):
+        restore(tmp_path, {"messages": export["messages"][1:]})
+    export["messages"][1]["output"] = export["messages"][1]["output"].replace("never exempts", "sometimes exempts")
+    with pytest.raises(ValueError, match="seals"):
+        restore(tmp_path, export)
+    assert not (tmp_path / "ledger.jsonl").exists()
+
+
+def test_the_audit_report_lists_every_decision():
+    text = audit(RUNS[4])
+    assert "rebuilt from Meko" in text and "Differences between Meko and the ledger: 0" in text and text.count("Look-ups ") == 17
 
 
 def test_why_names_the_reason_the_trail_and_the_evidence():

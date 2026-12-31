@@ -62,13 +62,42 @@ The agents work at a desk (`recallroom/desk.py`) that enforces three things in c
 |---|---|
 | Datapack | one for the project |
 | Conversations and traces | one conversation per case, one turn per agent: decisions, reasoning, plan |
-| Trace metadata | a fingerprint of each decision and the ledger's seal, so the trace can be checked |
+| Trace metadata | a fingerprint of each decision, the seal, and since case 5 every step, so a case can be checked and rebuilt |
 | Memory | lessons saved after case 1 was graded |
 | `context_search` | how the next team finds those lessons |
 | Knowledge | the lessons, promoted once they had held up in three more cases |
+| Self-learning | finding searches with weak answers, fixing them and replaying them |
+| Artifacts | the audit report of case 5 |
 
 `runs/*/meko.json` is what Meko returned when we read the traces back. The report compares it with the
 ledger, decision by decision.
+
+## A lost case comes back from Meko
+
+In case 5 we deleted the ledger on purpose after Warden had finished. Each turn in Meko also holds the
+steps behind it, so `restore` replays them and refuses the result unless every seal comes out the same.
+All 31 steps came back byte for byte, and Planner and Herald finished the case.
+
+```bash
+python -m recallroom restore runs/my-case      # needs case.json and meko.json, and no ledger.jsonl
+python -m recallroom audit runs/case-5         # the audit report we keep in Meko as an artifact
+```
+
+## What Meko's self-learning report taught us
+
+Before case 5, `selflearning_status` rated none of our searches as a strong match: the lessons were there,
+but hard to find. We added two clearer lessons and replayed the same five searches with `selflearning_verify`.
+
+| Search | Before | After |
+|---|---|---|
+| lessons for tracing affected lots in a food recall | 0.67 | 0.87 |
+| lessons for tracing affected lots and reusing look-ups in a food recall | 0.67 | 0.84 |
+| how should Scout trace affected lots through repacks and check look-alikes | 0.62 | 0.73 |
+| lessons for tracing affected lots | 0.46 | 0.65 |
+| which look-ups can later roles reuse instead of repeating | 0.49 | 0.61 |
+
+The first two are now strong matches, the others partial. We wrote the lessons after seeing the searches,
+so this shows the fix worked for them, not for every question.
 
 ## Results
 
@@ -78,15 +107,16 @@ ledger, decision by decision.
 | 2 | yes | 21 | 31 | yes |
 | 3 | yes | 20 | 27 | yes |
 | 4 | yes | 18 | 29 | yes |
+| 5 | yes | 17 | 25 | yes |
 
-All 80 decisions match between Meko and the ledger. A case passes on the warehouse's final records,
+All 97 decisions match between Meko and the ledger. A case passes on the warehouse's final records,
 never on what the agents say.
 
 ## Limits
 
 - Claude played all four roles, one at a time in a single chat, through Meko's connector. The agent
   files describe that way of working; they have not been run as separate Claude Code agents yet.
-- Four different cases, one run each. Fewer look-ups after case 1 is a good sign, not proof, and
+- Five different cases, one run each. Fewer look-ups after case 1 is a good sign, not proof, and
   practice within the same chat may explain part of it.
 - The warehouse is simulated: [RecallDesk](https://github.com/yeraymarti444-pixel/recalldesk), our
   earlier project, first published for another hackathon in December 2026. The desk, the agents, the

@@ -17,9 +17,9 @@ main{width:1280px;height:720px;padding:64px 80px 130px;display:flex;flex-directi
 h1{font:700 62px/1.1 Georgia,serif;margin:0 0 22px}p{margin:0 0 14px;max-width:1000px}ul{margin:0;padding:0;list-style:none}
 li{display:grid;grid-template-columns:230px 1fr;padding:14px 0;border-top:1px solid #45564c}b{color:#ff9d94}
 pre{font:23px/1.6 Consolas,ui-monospace,monospace;white-space:pre-wrap;margin:0;background:#0d1511;padding:26px;border-radius:8px}
-.bar{display:grid;grid-template-columns:130px 1fr 60px;gap:18px;align-items:center;margin:9px 0}.bar i{height:40px;background:#8fb8f0;border-radius:4px}"""
+.bar{display:grid;grid-template-columns:130px 1fr 60px;gap:18px;align-items:center;margin:9px 0}.bar i{height:32px;background:#8fb8f0;border-radius:4px}"""
 BARS = "".join(f"<div class='bar'><span>Case {n}</span><i style='width:{2 * v}%'></i><b>{v}</b></div>"
-               for n, v in ((1, 50), (2, 31), (3, 27), (4, 29)))
+               for n, v in ((1, 50), (2, 31), (3, 27), (4, 29), (5, 25)))
 CARDS = {
     "title": "<h1>Recall Room</h1><p>Four AI agents handle a food recall, and can account for every decision.</p>",
     "hard": "<h1>Why it is hard</h1><ul><li><b>Look-alikes</b><span>P3-713 is recalled. P3-7130 is not.</span></li>"
@@ -35,9 +35,17 @@ CARDS = {
     "meko": "<h1>Meko is the shared context</h1><ul><li><b>Conversations</b><span>one per case, one turn per agent</span></li>"
             "<li><b>Traces</b><span>reasoning, plan, and a fingerprint of each decision</span></li>"
             "<li><b>Memory</b><span>lessons saved after a graded case</span></li>"
-            "<li><b>Knowledge</b><span>lessons promoted once they had held up</span></li></ul>",
-    "learn": f"<h1>Look-ups needed per case</h1>{BARS}<p style='margin-top:18px'>Lessons were saved after case 1. Four different cases: a good sign, not proof.</p>",
-    "end": "<h1>Any lot, any decision: ask why</h1><p>4 of 4 cases passed. 80 of 80 decisions match between Meko and the ledger.</p>"
+            "<li><b>Knowledge</b><span>lessons promoted once they had held up</span></li>"
+            "<li><b>Artifact</b><span>the finished audit report</span></li></ul>",
+    "restore": "<h1>We lost a case on purpose</h1><ul><li><b>Before</b><span>Scout and Warden finish. Their turns are in Meko.</span></li>"
+               "<li><b>Deleted</b><span>The ledger on our side, all 31 steps.</span></li>"
+               "<li><b>Rebuilt</b><span>From Meko alone, identical byte for byte. Seals checked.</span></li>"
+               "<li><b>After</b><span>Planner and Herald carry on, and the case passes.</span></li></ul>",
+    "loop": "<h1>Meko showed us a weak spot</h1><ul><li><b>Report</b><span>None of our searches was a strong match.</span></li>"
+            "<li><b>Fix</b><span>Two clearer lessons.</span></li>"
+            "<li><b>Replay</b><span>All five searches score higher. The best went from 0.67 to 0.87.</span></li></ul>",
+    "learn": f"<h1>Look-ups needed per case</h1>{BARS}<p style='margin-top:18px'>Lessons were saved after case 1. Five different cases: a good sign, not proof.</p>",
+    "end": "<h1>Any lot, any decision: ask why</h1><p>5 of 5 cases passed. 97 of 97 decisions match between Meko and the ledger.</p>"
            "<p>The warehouse is simulated and comes from our earlier project, RecallDesk. Claude played the four roles, one at a time.</p>"
            "<p>github.com/yeraymarti444-pixel/recall-room</p>",
 }
@@ -58,9 +66,12 @@ SCENES = [
     ((3, "Lots ruled out", "L-2152"), "It also explains what it left alone. One letter longer than the recalled lot, so not a match."),
     ("meko", "Meko is the shared context. Each agent saves its turn there: its reasoning, its plan, and a fingerprint of every decision."),
     ("meko", "We read those traces back from Meko and compare them with the desk's own ledger. If either one is edited, it shows."),
+    ("restore", "Meko can also bring a case back. In case five, we deleted our ledger halfway through, after thirty one steps."),
+    ("restore", "Recall Room rebuilt it from Meko alone, identical to the last byte. Then Planner and Herald finished the job."),
     ("learn", "The team also learns. After case one it saved two lessons in Meko, and the next team found them with a search."),
-    ("learn", "Look-ups went from fifty to thirty one, then twenty seven and twenty nine. It is only four cases, so a good sign, not proof."),
-    ("end", "All four cases passed the warehouse's own checks, which read only the final records."),
+    ("learn", "Look-ups went from fifty to thirty one, then twenty seven, twenty nine and twenty five. It is only five cases, so a good sign, not proof."),
+    ("loop", "And when Meko's own report said our lessons were hard to find, we rewrote them and replayed the same searches. All five improved."),
+    ("end", "All five cases passed the warehouse's own checks, which read only the final records."),
     ("end", "The warehouse is simulated, and Claude played the four roles. The code and the cases are public. Pick any lot, and ask why."),
 ]
 CAPTION = """t=>{let d=document.getElementById('cap')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'cap'}));

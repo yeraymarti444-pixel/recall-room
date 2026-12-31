@@ -68,10 +68,14 @@ class Case:
     def act(self, role: str, tool: str, arguments: dict | None = None, because: str = "", evidence: list[int] | None = None) -> dict:
         """Use a tool as a role, and write it down."""
         entry = self._run(role, tool, arguments or {}, because, evidence or [])
-        kept = {k: entry[k] for k in ("role", "tool", "arguments", "because", "evidence")} | {"hash": entry["hash"][:12]}
         with (self.folder / "ledger.jsonl").open("a", encoding="utf-8") as out:
-            out.write(json.dumps(kept) + "\n")
+            out.write(json.dumps(self.kept(entry)) + "\n")
         return entry
+
+    @staticmethod
+    def kept(entry: dict) -> dict:
+        """What the ledger file keeps of an entry."""
+        return {k: entry[k] for k in ("role", "tool", "arguments", "because", "evidence")} | {"hash": entry["hash"][:12]}
 
     def _run(self, role: str, tool: str, arguments: dict, because: str, evidence: list[int]) -> dict:
         refusal = self._refusal(role, tool, arguments, because, evidence)

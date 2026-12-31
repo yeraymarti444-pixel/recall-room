@@ -3,15 +3,14 @@
 from __future__ import annotations
 
 import json
-import re
 from pathlib import Path
 
 from .desk import SUBJECT, Case
+from .handoff import LINE
 
 VERDICT = {"rule_out": "Not part of the recall", "hold_lot": "Held", "stop_shipment": "Stopped",
            "rebook_shipment": "Replaced", "backorder_shipment": "Backordered", "send_recall_notice": "Notified",
            "close_recall": "Closed"}
-LINE = re.compile(r"^\[(\d+)\] (\w+) (\S+): (.+)$")
 
 
 def look_up(entry: dict) -> str:
@@ -93,11 +92,25 @@ def compare(case: Case, exported: dict) -> list[str]:
     return problems
 
 
+def audit(folder: str | Path) -> str:
+    """A plain-text audit report of one case, short enough to keep in Meko as an artifact."""
+    s = summary(folder)
+    lines = [f"Audit report: {s['name']}, conversation {s['conversation']}",
+             f"Warehouse checks: {'passed' if s['grade']['passed'] else 'failed'}. Decisions: {len(s['decisions'])}. Look-ups: {s['look_ups']}.",
+             f"Differences between Meko and the ledger: {len(s['differences'])}."]
+    if s["rebuilt_after"]:
+        lines.append(f"The ledger was lost after step {s['rebuilt_after']} and rebuilt from Meko.")
+    lines += ["", *(f"{d['n']}. {d['role']}, {d['subject']}: {d['verdict'].lower()}. {d['because']} "
+                    f"Look-ups {', '.join(str(x['n']) for x in d['evidence'])}." for d in s["decisions"])]
+    return "\n".join(lines) + "\n"
+
+
 def summary(folder: str | Path) -> dict:
     case, folder = Case(folder), Path(folder)
     exported = json.loads((folder / "meko.json").read_text(encoding="utf-8"))
     decisions = about(case)
     return {"name": folder.name.replace("-", " ").capitalize(), "level": case.about["level"], "seed": case.about["seed"],
+            "rebuilt_after": case.about.get("rebuilt_after"),
             "conversation": exported["id"], "grade": case.grade(), "decisions": decisions, "differences": compare(case, exported),
             "look_ups": len(case.entries) - len(case.decisions()) - sum(not e["answer"]["ok"] for e in case.entries),
             "turns": [{"role": t["metadata"]["role"], "asked": t["input"], "reasoning": t["reasoning"],
