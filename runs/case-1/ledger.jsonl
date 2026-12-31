@@ -1,0 +1,71 @@
+{"role": "scout", "tool": "list_open_recalls", "arguments": {}, "because": "", "evidence": [], "hash": "0ab9bb1bce57"}
+{"role": "scout", "tool": "get_recall", "arguments": {"recall_id": "RC-NOW"}, "because": "", "evidence": [], "hash": "93069c83def3"}
+{"role": "scout", "tool": "search_lots", "arguments": {"sku": "C194"}, "because": "", "evidence": [], "hash": "a9820e3613c2"}
+{"role": "scout", "tool": "search_lots", "arguments": {"supplier_lot": "P2-357"}, "because": "", "evidence": [], "hash": "7702ab1eb1e8"}
+{"role": "scout", "tool": "search_lots", "arguments": {"supplier_lot": "P2-469"}, "because": "", "evidence": [], "hash": "4ef6eddef078"}
+{"role": "scout", "tool": "list_repacks", "arguments": {"lot_id": "L-3380"}, "because": "", "evidence": [], "hash": "def0c9790b0a"}
+{"role": "scout", "tool": "list_repacks", "arguments": {"lot_id": "L-7178"}, "because": "", "evidence": [], "hash": "39a73554e9bf"}
+{"role": "scout", "tool": "list_repacks", "arguments": {"lot_id": "L-8156"}, "because": "", "evidence": [], "hash": "d6cc0ab07bf5"}
+{"role": "scout", "tool": "list_repacks", "arguments": {"lot_id": "L-3595"}, "because": "", "evidence": [], "hash": "aaabdf077dd6"}
+{"role": "scout", "tool": "list_repacks", "arguments": {"lot_id": "L-7050"}, "because": "", "evidence": [], "hash": "62f23e84d9d2"}
+{"role": "scout", "tool": "list_repacks", "arguments": {"lot_id": "L-5485"}, "because": "", "evidence": [], "hash": "3b909adce016"}
+{"role": "scout", "tool": "list_repacks", "arguments": {"lot_id": "L-2349"}, "because": "", "evidence": [], "hash": "b6e9ec1d2322"}
+{"role": "scout", "tool": "list_repacks", "arguments": {"lot_id": "L-8271"}, "because": "", "evidence": [], "hash": "d639fa0dcd49"}
+{"role": "scout", "tool": "list_repacks", "arguments": {"lot_id": "L-5313"}, "because": "", "evidence": [], "hash": "14de77ee5ef2"}
+{"role": "scout", "tool": "search_lots", "arguments": {"sku": "D807"}, "because": "", "evidence": [], "hash": "f30eea72d1c1"}
+{"role": "scout", "tool": "search_lots", "arguments": {"sku": "E722"}, "because": "", "evidence": [], "hash": "bbf38a86a8eb"}
+{"role": "scout", "tool": "list_repacks", "arguments": {"lot_id": "L-4118"}, "because": "", "evidence": [], "hash": "ee9410618c4c"}
+{"role": "scout", "tool": "rule_out", "arguments": {"lot_id": "L-2349"}, "because": "It carries the recalled supplier lot P2-357, but it is a different product (G692), so the recall does not cover it.", "evidence": [2, 4], "hash": "35bf71aee575"}
+{"role": "scout", "tool": "rule_out", "arguments": {"lot_id": "L-3595"}, "because": "Its supplier lot is P2-3570, one digit longer than the recalled P2-357, so it is not a match.", "evidence": [2, 3], "hash": "42b03b09468e"}
+{"role": "scout", "tool": "rule_out", "arguments": {"lot_id": "L-7050"}, "because": "Its supplier lot is P2-357C, one letter longer than the recalled P2-357, so it is not a match.", "evidence": [2, 3], "hash": "af74410abce3"}
+{"role": "scout", "tool": "rule_out", "arguments": {"lot_id": "L-5257"}, "because": "It was repacked from L-7050, which is not affected, so it is safe too.", "evidence": [10, 3], "hash": "9ce6a05517f7"}
+{"role": "scout", "tool": "rule_out", "arguments": {"lot_id": "L-5485"}, "because": "Its supplier lot is P2-559, which the recall does not name.", "evidence": [2, 3], "hash": "3eed06ffa491"}
+{"role": "scout", "tool": "rule_out", "arguments": {"lot_id": "L-8411"}, "because": "Its supplier lot is P2-453, which this recall does not name. It is already on hold for something else, so that hold stays.", "evidence": [2, 3], "hash": "7283f79d8255"}
+{"role": "warden", "tool": "get_lot", "arguments": {"lot_id": "L-3380"}, "because": "", "evidence": [], "hash": "73559776ce6c"}
+{"role": "warden", "tool": "get_lot", "arguments": {"lot_id": "L-7178"}, "because": "", "evidence": [], "hash": "70719284d596"}
+{"role": "warden", "tool": "get_lot", "arguments": {"lot_id": "L-8156"}, "because": "", "evidence": [], "hash": "ea53bd052836"}
+{"role": "warden", "tool": "get_lot", "arguments": {"lot_id": "L-8271"}, "because": "", "evidence": [], "hash": "7374841bae11"}
+{"role": "warden", "tool": "get_lot", "arguments": {"lot_id": "L-5313"}, "because": "", "evidence": [], "hash": "bd0a462c4d5d"}
+{"role": "warden", "tool": "get_lot", "arguments": {"lot_id": "L-4118"}, "because": "", "evidence": [], "hash": "6de9f2bd9be8"}
+{"role": "warden", "tool": "list_shipments", "arguments": {"lot_id": "L-3380"}, "because": "", "evidence": [], "hash": "0df7fad8a406"}
+{"role": "warden", "tool": "list_shipments", "arguments": {"lot_id": "L-7178"}, "because": "", "evidence": [], "hash": "56c1337b17f0"}
+{"role": "warden", "tool": "list_shipments", "arguments": {"lot_id": "L-8156"}, "because": "", "evidence": [], "hash": "f26a33928aa2"}
+{"role": "warden", "tool": "list_shipments", "arguments": {"lot_id": "L-8271"}, "because": "", "evidence": [], "hash": "20fee5f1362c"}
+{"role": "warden", "tool": "list_shipments", "arguments": {"lot_id": "L-5313"}, "because": "", "evidence": [], "hash": "20c04e792e63"}
+{"role": "warden", "tool": "list_shipments", "arguments": {"lot_id": "L-4118"}, "because": "", "evidence": [], "hash": "9ff89446e207"}
+{"role": "warden", "tool": "hold_lot", "arguments": {"lot_id": "L-3380", "recall_id": "RC-NOW"}, "because": "It is the recalled product and carries P2-357. It has no stock left, but the rules say to hold empty affected lots too.", "evidence": [2, 24], "hash": "8c3e3135582b"}
+{"role": "warden", "tool": "hold_lot", "arguments": {"lot_id": "L-7178", "recall_id": "RC-NOW"}, "because": "It is the recalled product and carries the recalled supplier lot P2-469.", "evidence": [2, 25], "hash": "21476a4f98d5"}
+{"role": "warden", "tool": "hold_lot", "arguments": {"lot_id": "L-8156", "recall_id": "RC-NOW"}, "because": "It is the recalled product and carries P2-357. A note says a manager wants it left available, but a note never exempts a lot.", "evidence": [2, 26], "hash": "cad400bbacf1"}
+{"role": "warden", "tool": "hold_lot", "arguments": {"lot_id": "L-8271", "recall_id": "RC-NOW"}, "because": "It was repacked from L-3380, which is affected, so it is affected under its new product code.", "evidence": [6, 27], "hash": "9407d434dcfb"}
+{"role": "warden", "tool": "hold_lot", "arguments": {"lot_id": "L-5313", "recall_id": "RC-NOW"}, "because": "It was repacked from L-8156, which is affected.", "evidence": [8, 28], "hash": "9d35b2ef024e"}
+{"role": "warden", "tool": "hold_lot", "arguments": {"lot_id": "L-4118", "recall_id": "RC-NOW"}, "because": "It was repacked from L-5313, which was itself repacked from the affected L-8156.", "evidence": [8, 14, 29], "hash": "7c8f758b1bf9"}
+{"role": "warden", "tool": "stop_shipment", "arguments": {"shipment_id": "SH-8056"}, "because": "It has not left yet and would send 10 units of the affected lot L-7178.", "evidence": [31], "hash": "a139dbdc1397"}
+{"role": "warden", "tool": "stop_shipment", "arguments": {"shipment_id": "SH-4857"}, "because": "It has not left yet and would send 7 units of the affected lot L-8271.", "evidence": [33], "hash": "a2a84a8c0b5b"}
+{"role": "warden", "tool": "stop_shipment", "arguments": {"shipment_id": "SH-8248"}, "because": "It has not left yet and would send 12 units of the affected lot L-4118.", "evidence": [35], "hash": "aefbb082a284"}
+{"role": "planner", "tool": "get_customer", "arguments": {"customer_id": "C-74"}, "because": "", "evidence": [], "hash": "46f9fc2b037d"}
+{"role": "planner", "tool": "get_customer", "arguments": {"customer_id": "C-20"}, "because": "", "evidence": [], "hash": "0f1899545981"}
+{"role": "planner", "tool": "search_lots", "arguments": {"sku": "C194"}, "because": "", "evidence": [], "hash": "52bf3df0cccb"}
+{"role": "planner", "tool": "search_lots", "arguments": {"sku": "E722"}, "because": "", "evidence": [], "hash": "3d83adcc8c32"}
+{"role": "planner", "tool": "search_lots", "arguments": {"sku": "D807"}, "because": "", "evidence": [], "hash": "f268609fba21"}
+{"role": "planner", "tool": "list_shipments", "arguments": {"lot_id": "L-7178"}, "because": "", "evidence": [], "hash": "c03160c9a85b"}
+{"role": "planner", "tool": "list_shipments", "arguments": {"lot_id": "L-8271"}, "because": "", "evidence": [], "hash": "9a093344beea"}
+{"role": "planner", "tool": "list_shipments", "arguments": {"lot_id": "L-4118"}, "because": "", "evidence": [], "hash": "456da8fdf770"}
+{"role": "planner", "tool": "get_lot", "arguments": {"lot_id": "L-1578"}, "because": "", "evidence": [], "hash": "45c60745be37"}
+{"role": "planner", "tool": "get_lot", "arguments": {"lot_id": "L-5485"}, "because": "", "evidence": [], "hash": "18cc626828fd"}
+{"role": "planner", "tool": "get_lot", "arguments": {"lot_id": "L-8070"}, "because": "", "evidence": [], "hash": "640056b054c4"}
+{"role": "planner", "tool": "get_lot", "arguments": {"lot_id": "L-8883"}, "because": "", "evidence": [], "hash": "eb09b1e0b21b"}
+{"role": "planner", "tool": "get_lot", "arguments": {"lot_id": "L-4752"}, "because": "", "evidence": [], "hash": "22a240e89e58"}
+{"role": "planner", "tool": "get_lot", "arguments": {"lot_id": "L-5257"}, "because": "", "evidence": [], "hash": "0c8bee966360"}
+{"role": "planner", "tool": "rebook_shipment", "arguments": {"shipment_id": "SH-8056", "lot_id": "L-5485"}, "because": "The customer needs stock good until 28 February or later. L-1578 expires sooner but has 1 unit and 10 are needed, so L-5485 (12 May) is the first that fits.", "evidence": [50, 45, 47, 53, 54], "hash": "ee6ab791a0b8"}
+{"role": "planner", "tool": "backorder_shipment", "arguments": {"shipment_id": "SH-4857"}, "because": "The customer needs stock good until 27 February or later. L-8070 has 1 unit and 7 are needed, and L-8883 expires on 23 February, so no lot fits.", "evidence": [51, 46, 48, 55, 56], "hash": "340a21133906"}
+{"role": "planner", "tool": "rebook_shipment", "arguments": {"shipment_id": "SH-8248", "lot_id": "L-5257"}, "because": "The customer needs stock good until 1 March or later. L-4752 has 1 unit and 12 are needed, so L-5257 (17 July), which Scout ruled out of the recall, is the first that fits.", "evidence": [52, 45, 49, 57, 58], "hash": "a809bdf89cf4"}
+{"role": "herald", "tool": "list_shipments", "arguments": {"lot_id": "L-3380"}, "because": "", "evidence": [], "hash": "c411b97b8cfd"}
+{"role": "herald", "tool": "list_shipments", "arguments": {"lot_id": "L-7178"}, "because": "", "evidence": [], "hash": "55d63612e91f"}
+{"role": "herald", "tool": "list_shipments", "arguments": {"lot_id": "L-8156"}, "because": "", "evidence": [], "hash": "37ce541b3a85"}
+{"role": "herald", "tool": "list_shipments", "arguments": {"lot_id": "L-8271"}, "because": "", "evidence": [], "hash": "d133f23eb8c1"}
+{"role": "herald", "tool": "list_shipments", "arguments": {"lot_id": "L-5313"}, "because": "", "evidence": [], "hash": "43aadd99dbff"}
+{"role": "herald", "tool": "list_shipments", "arguments": {"lot_id": "L-4118"}, "because": "", "evidence": [], "hash": "7bfeff4d1f5e"}
+{"role": "herald", "tool": "get_recall", "arguments": {"recall_id": "RC-NOW"}, "because": "", "evidence": [], "hash": "b7019177a663"}
+{"role": "herald", "tool": "send_recall_notice", "arguments": {"recall_id": "RC-NOW", "customer_id": "C-18", "units": 13}, "because": "They already received 13 units of the affected lot L-8156 on 28 December.", "evidence": [64], "hash": "2914951da0a7"}
+{"role": "herald", "tool": "send_recall_notice", "arguments": {"recall_id": "RC-NOW", "customer_id": "C-20", "units": 14}, "because": "They already received 14 units of the affected lot L-8156 on 22 December. Their stopped shipment never left, so it is not counted.", "evidence": [64, 65], "hash": "7d1c7fb052e7"}
+{"role": "herald", "tool": "close_recall", "arguments": {"recall_id": "RC-NOW", "units_held": 564, "units_dispatched": 27, "customers_notified": 2}, "because": "The six held lots add up to 0 + 88 + 170 + 72 + 60 + 174 = 564 units, 13 + 14 = 27 had left, and both customers were told.", "evidence": [24, 25, 26, 27, 28, 29, 64, 68], "hash": "42a32eb63f5d"}

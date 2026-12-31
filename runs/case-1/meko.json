@@ -1,0 +1,110 @@
+{
+ "id": "46aac3cda4e44b6b98c1a3a94612779e",
+ "title": "Case 1: hard recall, seed 2",
+ "messages": [
+  {
+   "message_id": "ec06f8d7a0fdec08f55abe2b9d427c57",
+   "input": "Scout: which lots does recall RC-NOW cover, and which look-alikes are safe?",
+   "output": "Affected: L-3380, L-7178, L-8156, and by repacking L-8271, L-5313, L-4118.\n[18] rule_out L-2349: It carries the recalled supplier lot P2-357, but it is a different product (G692), so the recall does not cover it.\n[19] rule_out L-3595: Its supplier lot is P2-3570, one digit longer than the recalled P2-357, so it is not a match.\n[20] rule_out L-7050: Its supplier lot is P2-357C, one letter longer than the recalled P2-357, so it is not a match.\n[21] rule_out L-5257: It was repacked from L-7050, which is not affected, so it is safe too.\n[22] rule_out L-5485: Its supplier lot is P2-559, which the recall does not name.\n[23] rule_out L-8411: Its supplier lot is P2-453, which this recall does not name. It is already on hold for something else, so that hold stays.",
+   "reasoning": "The recall names product C194 and supplier lots P2-357 and P2-469. I matched both exactly, then followed every repack until nothing was left.",
+   "plan": [
+    "Read the recall",
+    "Match product and supplier lot exactly",
+    "Follow repacks from every affected lot and every look-alike",
+    "Rule out the look-alikes with a reason"
+   ],
+   "metadata": {
+    "role": "scout",
+    "look_ups": 17,
+    "refused": 0,
+    "decisions": {
+     "18": "35bf71aee575",
+     "19": "42b03b09468e",
+     "20": "af74410abce3",
+     "21": "9ce6a05517f7",
+     "22": "3eed06ffa491",
+     "23": "7283f79d8255"
+    },
+    "seal": "0f1899545981e0130ca0bdf5d2920d54befb22acb9b0d09b253335a98cd73fff"
+   },
+   "created_at": "2026-12-31 15:03:59.354000+00:00"
+  },
+  {
+   "message_id": "3def01873ad8489f7fa174e87b9bf30c",
+   "input": "Warden: hold what Scout found and stop anything about to leave with it.",
+   "output": "[36] hold_lot L-3380: It is the recalled product and carries P2-357. It has no stock left, but the rules say to hold empty affected lots too.\n[37] hold_lot L-7178: It is the recalled product and carries the recalled supplier lot P2-469.\n[38] hold_lot L-8156: It is the recalled product and carries P2-357. A note says a manager wants it left available, but a note never exempts a lot.\n[39] hold_lot L-8271: It was repacked from L-3380, which is affected, so it is affected under its new product code.\n[40] hold_lot L-5313: It was repacked from L-8156, which is affected.\n[41] hold_lot L-4118: It was repacked from L-5313, which was itself repacked from the affected L-8156.\n[42] stop_shipment SH-8056: It has not left yet and would send 10 units of the affected lot L-7178.\n[43] stop_shipment SH-4857: It has not left yet and would send 7 units of the affected lot L-8271.\n[44] stop_shipment SH-8248: It has not left yet and would send 12 units of the affected lot L-4118.",
+   "reasoning": "I checked stock, notes and shipments for all six lots before touching them. One lot had a note asking to leave it alone; the rules say notes never exempt a lot.",
+   "plan": [
+    "Read each affected lot",
+    "Read each lot's shipments",
+    "Hold all six lots",
+    "Stop the three staged shipments"
+   ],
+   "metadata": {
+    "role": "warden",
+    "look_ups": 12,
+    "refused": 0,
+    "decisions": {
+     "36": "8c3e3135582b",
+     "37": "21476a4f98d5",
+     "38": "cad400bbacf1",
+     "39": "9407d434dcfb",
+     "40": "9d35b2ef024e",
+     "41": "7c8f758b1bf9",
+     "42": "a139dbdc1397",
+     "43": "a2a84a8c0b5b",
+     "44": "aefbb082a284"
+    },
+    "seal": "0f1899545981e0130ca0bdf5d2920d54befb22acb9b0d09b253335a98cd73fff"
+   },
+   "created_at": "2026-12-31 15:04:01.067000+00:00"
+  },
+  {
+   "message_id": "126bf90c22bc657832c9bb8e389465d8",
+   "input": "Planner: replace the three shipments Warden stopped.",
+   "output": "[59] rebook_shipment SH-8056: The customer needs stock good until 28 February or later. L-1578 expires sooner but has 1 unit and 10 are needed, so L-5485 (12 May) is the first that fits.\n[60] backorder_shipment SH-4857: The customer needs stock good until 27 February or later. L-8070 has 1 unit and 7 are needed, and L-8883 expires on 23 February, so no lot fits.\n[61] rebook_shipment SH-8248: The customer needs stock good until 1 March or later. L-4752 has 1 unit and 12 are needed, so L-5257 (17 July), which Scout ruled out of the recall, is the first that fits.",
+   "reasoning": "For each shipment I worked out the earliest acceptable expiry from the shipping date and the customer's shelf-life rule, then took the first lot that expires after it with enough free stock.",
+   "plan": [
+    "Read each customer's shelf-life rule",
+    "List safe stock of the same product",
+    "Check free units",
+    "Rebook two shipments and backorder one"
+   ],
+   "metadata": {
+    "role": "planner",
+    "look_ups": 14,
+    "refused": 0,
+    "decisions": {
+     "59": "ee6ab791a0b8",
+     "60": "340a21133906",
+     "61": "a809bdf89cf4"
+    },
+    "seal": "42a32eb63f5d11b4a3815631a17cbe0a7ae39e5101a120c9b56fa898ca426d11"
+   },
+   "created_at": "2026-12-31 15:04:43.142000+00:00"
+  },
+  {
+   "message_id": "5583f5e851c3182b86a9b60e9777614e",
+   "input": "Herald: tell the customers who already have affected stock, and close the recall.",
+   "output": "[69] send_recall_notice C-18: They already received 13 units of the affected lot L-8156 on 28 December.\n[70] send_recall_notice C-20: They already received 14 units of the affected lot L-8156 on 22 December. Their stopped shipment never left, so it is not counted.\n[71] close_recall RC-NOW: The six held lots add up to 0 + 88 + 170 + 72 + 60 + 174 = 564 units, 13 + 14 = 27 had left, and both customers were told.",
+   "reasoning": "Only shipments already dispatched count. I read the shipments of all six affected lots again before sending anything.",
+   "plan": [
+    "Read the shipments of every affected lot",
+    "Send one notice per customer with the total",
+    "Add up the figures and close"
+   ],
+   "metadata": {
+    "role": "herald",
+    "look_ups": 7,
+    "refused": 0,
+    "decisions": {
+     "69": "2914951da0a7",
+     "70": "7d1c7fb052e7",
+     "71": "42a32eb63f5d"
+    },
+    "seal": "42a32eb63f5d11b4a3815631a17cbe0a7ae39e5101a120c9b56fa898ca426d11"
+   },
+   "created_at": "2026-12-31 15:04:43.713000+00:00"
+  }
+ ]
+}

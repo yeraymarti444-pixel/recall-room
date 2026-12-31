@@ -1,0 +1,121 @@
+{
+ "id": "cbd581b1a46041c0beac8db4405e6459",
+ "title": "Case 3: hard recall, seed 11",
+ "messages": [
+  {
+   "message_id": "2267943f2cde8e46367d7ae41391bdbc",
+   "input": "Scout: which lots does recall RC-NOW cover, and which look-alikes are safe?",
+   "output": "[16] rule_out L-7943: It carries the recalled supplier lot K1-467, but it is a different product (A910), so the recall does not cover it.\n[17] rule_out L-2152: Its supplier lot is K1-467B, one letter longer than the recalled K1-467, so it is not a match.\n[18] rule_out L-3590: Its supplier lot is K1-4670, one digit longer than the recalled K1-467, so it is not a match.\n[19] rule_out L-7648: It was repacked from L-2152, which is not affected, so it is safe too.\n[20] rule_out L-6445: Its supplier lot is K1-270, which the recall does not name.\n[21] rule_out L-9658: Its supplier lot is K1-362, which this recall does not name. It is already on hold for something else, so that hold stays.",
+   "reasoning": "Affected: L-6247, L-4727, and by repacking L-5021, L-9873, L-2490. I matched product and supplier lot exactly and followed the repacks of the look-alikes too, as the lesson from case 1 says.",
+   "plan": [
+    "Recall the tracing lesson from Meko",
+    "Match product and supplier lot exactly",
+    "Follow every repack",
+    "Rule out the look-alikes with a reason"
+   ],
+   "metadata": {
+    "role": "scout",
+    "look_ups": 15,
+    "refused": 0,
+    "decisions": {
+     "16": "ee1ea5d0fb94",
+     "17": "3cedd0c6923e",
+     "18": "939e526ee866",
+     "19": "e06376e66a83",
+     "20": "59091296cf98",
+     "21": "b79a67250eca"
+    },
+    "lessons_used": [
+     "6d4f1d4c-f0f2-4289-a897-6fcc3eb0ad2d"
+    ],
+    "seal": "8e6b8c18b6975ea62b2108c479dd5d250538e89ea8656c47804d33f625bd112e"
+   },
+   "created_at": "2026-12-31 15:16:24.700000+00:00"
+  },
+  {
+   "message_id": "9b800b1adc699653b87f9c683e391aff",
+   "input": "Warden: hold what Scout found and stop anything about to leave with it.",
+   "output": "[31] hold_lot L-6247: It is the recalled product and carries the recalled supplier lot K1-467.\n[32] hold_lot L-4727: It is the recalled product and carries K1-555. It has no stock left, but the rules say to hold empty affected lots too.\n[33] hold_lot L-5021: It was repacked from L-6247, which is affected, so it is affected under its new product code.\n[34] hold_lot L-9873: It was repacked from L-6247, which is affected. A note says to skip it, but a note never exempts a lot.\n[35] hold_lot L-2490: It was repacked from L-9873, which was itself repacked from the affected L-6247.\n[36] stop_shipment SH-4770: It has not left yet and would send 4 units of the affected lot L-6247.\n[37] stop_shipment SH-9345: It has not left yet and would send 9 units of the affected lot L-2490.",
+   "reasoning": "Scout had already read L-9873, so I read the other four lots and the shipments of all five, once, for everyone.",
+   "plan": [
+    "Reuse Scout's look-ups",
+    "Read the remaining lots and all shipments once",
+    "Hold all five lots",
+    "Stop the two staged shipments"
+   ],
+   "metadata": {
+    "role": "warden",
+    "look_ups": 9,
+    "refused": 0,
+    "decisions": {
+     "31": "0a776248648f",
+     "32": "389be5809884",
+     "33": "cd4de186e665",
+     "34": "789e08761523",
+     "35": "28a7a16378b1",
+     "36": "6312bdb2242e",
+     "37": "470496401182"
+    },
+    "lessons_used": [
+     "d9f37ed1-9923-4af3-b9c4-d2991b64fe57"
+    ],
+    "seal": "8e6b8c18b6975ea62b2108c479dd5d250538e89ea8656c47804d33f625bd112e"
+   },
+   "created_at": "2026-12-31 15:16:25.064000+00:00"
+  },
+  {
+   "message_id": "3e9ea4aab8e45bc9ccbd52aca801a8bf",
+   "input": "Planner: replace the two shipments Warden stopped.",
+   "output": "[41] rebook_shipment SH-4770: The customer needs stock good until 11 February or later. L-3719 falls one day short, so L-8838 (15 February) is the first that fits.\n[42] rebook_shipment SH-9345: The customer needs stock good until 11 February or later. L-3719 falls one day short, so L-8838 (15 February) is the first that fits, with plenty left for both shipments.",
+   "reasoning": "Both customers need 30 days of shelf life on 12 January. One lot misses that by a single day, so I took the next one for both shipments.",
+   "plan": [
+    "Reuse earlier look-ups",
+    "Read each customer's shelf-life rule",
+    "Take the first lot that expires late enough and has stock"
+   ],
+   "metadata": {
+    "role": "planner",
+    "look_ups": 3,
+    "refused": 0,
+    "decisions": {
+     "41": "7e55c6f9974c",
+     "42": "e08b8fe1d982"
+    },
+    "lessons_used": [
+     "d9f37ed1-9923-4af3-b9c4-d2991b64fe57"
+    ],
+    "seal": "8e6b8c18b6975ea62b2108c479dd5d250538e89ea8656c47804d33f625bd112e"
+   },
+   "created_at": "2026-12-31 15:16:25.857000+00:00"
+  },
+  {
+   "message_id": "cc0f875089b2c9d9ce97b1ebd1365e37",
+   "input": "Herald: tell the customers who already have affected stock, and close the recall.",
+   "output": "[43] send_recall_notice C-61: They already received 3 units of the affected lot L-4727.\n[44] send_recall_notice C-93: They already received 11 units of L-5021 and 7 of L-2490, both affected: 18 in total. Their stopped shipment never left, so it is not counted.\n[45] send_recall_notice C-94: They already received 5 units of L-6247 and 18 of L-9873, both affected: 23 in total.\n[46] send_recall_notice C-96: They already received 15 units of the affected lot L-5021.\n[47] close_recall RC-NOW: The five held lots add up to 180 + 0 + 94 + 60 + 96 = 430 units, 3 + 18 + 23 + 15 = 59 had left, and all four customers were told.",
+   "reasoning": "Two customers received more than one affected lot, so I added those up before writing to them. No new look-ups were needed.",
+   "plan": [
+    "Reuse Warden's look-ups",
+    "Add up what each customer received",
+    "Send four notices",
+    "Close with the totals"
+   ],
+   "metadata": {
+    "role": "herald",
+    "look_ups": 0,
+    "refused": 0,
+    "decisions": {
+     "43": "e4f1add21b00",
+     "44": "1eefbd5a0eea",
+     "45": "062c47c7c478",
+     "46": "3d26c522322d",
+     "47": "8e6b8c18b697"
+    },
+    "lessons_used": [
+     "d9f37ed1-9923-4af3-b9c4-d2991b64fe57"
+    ],
+    "seal": "8e6b8c18b6975ea62b2108c479dd5d250538e89ea8656c47804d33f625bd112e"
+   },
+   "created_at": "2026-12-31 15:16:26.666000+00:00"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+"""python -m recallroom open | act | handoff | grade | why | report"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from .desk import ROLES, Case
+from .handoff import handoff
+from .report import explain, write_report
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(prog="python -m recallroom")
+    commands = parser.add_subparsers(dest="command", required=True)
+    one = commands.add_parser("open", help="start a case")
+    one.add_argument("case")
+    one.add_argument("--level", default="hard", choices=("easy", "medium", "hard"))
+    one.add_argument("--seed", type=int, required=True)
+    two = commands.add_parser("act", help="use tools as a role; one JSON object per action, as arguments or on stdin")
+    two.add_argument("case")
+    two.add_argument("role", choices=ROLES)
+    two.add_argument("actions", nargs="*")
+    three = commands.add_parser("handoff", help="print the turn this role should save to Meko")
+    three.add_argument("case")
+    three.add_argument("role", choices=ROLES)
+    four = commands.add_parser("grade", help="grade the case from the final warehouse records")
+    four.add_argument("case")
+    five = commands.add_parser("why", help="explain what happened to a lot, shipment or customer")
+    five.add_argument("case")
+    five.add_argument("subject")
+    six = commands.add_parser("report", help="write the audit page from the ledger and the Meko export")
+    six.add_argument("cases", nargs="+")
+    six.add_argument("--out", default="site/index.html")
+    args = parser.parse_args()
+
+    if args.command == "open":
+        task = Case.open(args.case, args.level, args.seed).task
+        print(json.dumps({"instruction": task["instruction"], "rules": task["rules"]}, indent=1))
+    elif args.command == "act":
+        case = Case(args.case)
+        for line in args.actions or sys.stdin.read().splitlines():
+            if line.strip():
+                a = json.loads(line)
+                entry = case.act(args.role, a["tool"], a.get("arguments"), a.get("because", ""), a.get("evidence"))
+                print(entry["n"], json.dumps(entry["answer"]["result"] if entry["answer"]["ok"] else entry["answer"]))
+    elif args.command == "handoff":
+        print(json.dumps(handoff(Case(args.case), args.role), indent=1))
+    elif args.command == "grade":
+        print(json.dumps(Case(args.case).grade(), indent=1))
+    elif args.command == "why":
+        print(explain(Case(args.case), args.subject))
+    else:
+        print(write_report(args.cases, args.out))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

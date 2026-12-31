@@ -1,0 +1,122 @@
+{
+ "id": "3bfdb6b3b6c54e39bf786c957f5749b8",
+ "title": "Case 2: hard recall, seed 7",
+ "messages": [
+  {
+   "message_id": "dd0ec1cf26b1586e2694e5b18b933ef4",
+   "input": "Scout: which lots does recall RC-NOW cover, and which look-alikes are safe?",
+   "output": "Affected: L-1027, L-2618, L-3093, and by repacking L-3882, L-5977, L-5510.\n[17] rule_out L-9768: It carries the recalled supplier lot T1-818, but it is a different product (A110), so the recall does not cover it.\n[18] rule_out L-7201: Its supplier lot is T1-8180, one digit longer than the recalled T1-818, so it is not a match.\n[19] rule_out L-7235: Its supplier lot is T1-818A, one letter longer than the recalled T1-818, so it is not a match.\n[20] rule_out L-7818: It was repacked from L-7235, which is not affected, so it is safe too.\n[21] rule_out L-4888: Its supplier lot is T1-607, which the recall does not name.\n[22] rule_out L-9667: Its supplier lot is T1-975, which this recall does not name. It is already on hold for something else, so that hold stays.",
+   "reasoning": "I used the tracing lesson saved after case 1: match exactly, then follow every repack. L-5510 carries the recalled product code but no supplier lot, and only the repack trail shows it is affected.",
+   "plan": [
+    "Recall the tracing lesson from Meko",
+    "Match product and supplier lot exactly",
+    "Follow repacks, including of look-alikes",
+    "Rule out the look-alikes with a reason"
+   ],
+   "metadata": {
+    "role": "scout",
+    "look_ups": 16,
+    "refused": 0,
+    "decisions": {
+     "17": "b4413ebafcd9",
+     "18": "4aa208955d19",
+     "19": "40963b10cfda",
+     "20": "2642605ce8c1",
+     "21": "824410b913fe",
+     "22": "99a7bdae2f96"
+    },
+    "lessons_used": [
+     "6d4f1d4c-f0f2-4289-a897-6fcc3eb0ad2d"
+    ],
+    "seal": "ef3a6a093050b50df3fa16535397e19aea4ffc1e37e45fb43264cdd08da11fed"
+   },
+   "created_at": "2026-12-31 15:06:08.474000+00:00"
+  },
+  {
+   "message_id": "e23091189150e612339a246876f131f0",
+   "input": "Warden: hold what Scout found and stop anything about to leave with it.",
+   "output": "[34] hold_lot L-1027: It is the recalled product and carries the recalled supplier lot T1-219.\n[35] hold_lot L-2618: It is the recalled product and carries the recalled supplier lot T1-818.\n[36] hold_lot L-3093: It is the recalled product and carries T1-219. A note says to skip it and it has no stock left, but neither exempts a lot.\n[37] hold_lot L-3882: It was repacked from L-2618, which is affected, so it is affected under its new product code.\n[38] hold_lot L-5977: It was repacked from L-2618, which is affected.\n[39] hold_lot L-5510: It was repacked from L-5977, which was itself repacked from the affected L-2618.\n[40] stop_shipment SH-8922: It has not left yet and would send 12 units of the affected lot L-3882.\n[41] stop_shipment SH-8890: It has not left yet and would send 8 units of the affected lot L-5510.",
+   "reasoning": "I read stock, notes and shipments once for all six lots, so the next roles can cite those look-ups instead of repeating them. That was the team lesson from case 1.",
+   "plan": [
+    "Recall the team lesson from Meko",
+    "Read each affected lot and its shipments once",
+    "Hold all six lots",
+    "Stop the two staged shipments"
+   ],
+   "metadata": {
+    "role": "warden",
+    "look_ups": 11,
+    "refused": 0,
+    "decisions": {
+     "34": "efeec256c982",
+     "35": "e1baedb2005b",
+     "36": "f09bdace0732",
+     "37": "ade4d3d17f97",
+     "38": "eb452e84eee2",
+     "39": "e1780bed0bd0",
+     "40": "fbb40ba38555",
+     "41": "7f8360e179c3"
+    },
+    "lessons_used": [
+     "d9f37ed1-9923-4af3-b9c4-d2991b64fe57"
+    ],
+    "seal": "ef3a6a093050b50df3fa16535397e19aea4ffc1e37e45fb43264cdd08da11fed"
+   },
+   "created_at": "2026-12-31 15:06:08.854000+00:00"
+  },
+  {
+   "message_id": "4b479ed3c43ac58980a18d9b8c70b833",
+   "input": "Planner: replace the two shipments Warden stopped.",
+   "output": "[46] backorder_shipment SH-8922: The customer needs stock good until 26 February or later. L-2055 expires on 15 February, and L-6929 has 1 unit when 12 are needed, so no lot fits.\n[47] rebook_shipment SH-8890: The customer needs stock good until 13 February or later. L-9257 falls two days short and L-1224 has 1 unit when 8 are needed, so L-7235 (18 May), which Scout ruled out of the recall, is the first that fits.",
+   "reasoning": "I reused Scout's and Warden's look-ups and only asked for the two customers' rules, one product list and one free-stock figure.",
+   "plan": [
+    "Reuse earlier look-ups",
+    "Read each customer's shelf-life rule",
+    "Take the first lot that expires late enough and has stock"
+   ],
+   "metadata": {
+    "role": "planner",
+    "look_ups": 4,
+    "refused": 0,
+    "decisions": {
+     "46": "9a77471dcc51",
+     "47": "3686db724931"
+    },
+    "lessons_used": [
+     "d9f37ed1-9923-4af3-b9c4-d2991b64fe57"
+    ],
+    "seal": "72b030fc9b042b01761946988a2d4eb43386419168dfff6fd5e61ea984d39d80"
+   },
+   "created_at": "2026-12-31 15:06:09.655000+00:00"
+  },
+  {
+   "message_id": "23ff529010fa9e38b3022b6ef6977789",
+   "input": "Herald: tell the customers who already have affected stock, and close the recall.",
+   "output": "[48] send_recall_notice C-62: They already received 12 units of L-2618 and 9 of L-3093, both affected: 21 in total.\n[49] send_recall_notice C-65: They already received 20 units of L-1027 and 16 of L-5977, both affected: 36 in total.\n[50] send_recall_notice C-67: They already received 20 units of the affected lot L-5977.\n[51] send_recall_notice C-97: They already received 6 units of L-2618 and 20 of L-3882, both affected: 26 in total. Their stopped shipment never left, so it is not counted.\n[52] close_recall RC-NOW: The six held lots add up to 72 + 136 + 0 + 160 + 88 + 152 = 608 units, 21 + 36 + 20 + 26 = 103 had left, and all four customers were told.",
+   "reasoning": "Warden had already read every affected lot and shipment, so I worked from those entries and made no new look-ups.",
+   "plan": [
+    "Reuse Warden's look-ups",
+    "Add up what each customer received",
+    "Send four notices",
+    "Close with the totals"
+   ],
+   "metadata": {
+    "role": "herald",
+    "look_ups": 0,
+    "refused": 0,
+    "decisions": {
+     "48": "de2994167a89",
+     "49": "d5fd4b259c62",
+     "50": "e8e9448f637c",
+     "51": "da557ae27bd6",
+     "52": "72b030fc9b04"
+    },
+    "lessons_used": [
+     "d9f37ed1-9923-4af3-b9c4-d2991b64fe57"
+    ],
+    "seal": "72b030fc9b042b01761946988a2d4eb43386419168dfff6fd5e61ea984d39d80"
+   },
+   "created_at": "2026-12-31 15:06:10.012000+00:00"
+  }
+ ]
+}

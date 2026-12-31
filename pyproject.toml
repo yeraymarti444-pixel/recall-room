@@ -1,0 +1,24 @@
+[project]
+name = "recallroom"
+version = "0.1.0"
+description = "Four agents handle a food recall and can account for every decision, with Meko as their shared context"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["recalldesk @ git+https://github.com/yeraymarti444-pixel/recalldesk"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+media = ["playwright", "kokoro-onnx", "soundfile"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["recallroom"]
+
+[tool.setuptools.package-data]
+recallroom = ["page.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

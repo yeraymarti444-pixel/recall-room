@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recall Room</title>
+<meta name="claude:search" content="An audit page for simulated food recalls handled by four AI agents. Pick a lot, shipment or customer to see why the agents held, stopped, replaced or notified it, with the look-ups behind each decision. A decision log or explainable AI audit trail.">
+<style>
+:root{--paper:#f3f5f1;--ink:#17231d;--soft:#5b6a61;--line:#cfd6cd;--card:#fff;--held:#b3261e;--safe:#1c6b43;--move:#8a5a00;--told:#22508c;--focus:#17231d}
+@media(prefers-color-scheme:dark){:root{--paper:#121814;--ink:#e6ece7;--soft:#9daba2;--line:#2f3a33;--card:#1a221d;--held:#ff8a80;--safe:#7fd3a4;--move:#f0bd5b;--told:#8fb8f0;--focus:#e6ece7}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+h1{font:700 34px/1.1 Georgia,serif;margin:0 0 8px}
+h2{font:700 24px/1.25 Georgia,serif;margin:0 0 12px;text-wrap:balance}
+h3{font-size:15px;margin:24px 0 8px}
+p{margin:0 0 12px;max-width:66ch}
+.soft{color:var(--soft)}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.cases{display:flex;gap:8px;margin:20px 0;flex-wrap:wrap}
+.cases button{padding:8px 14px}
+.cases button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:4px 28px;padding:14px 0;border-block:1px solid var(--line);margin-bottom:24px}
+.facts b{font-variant-numeric:tabular-nums}
+.desk{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+.group{margin-bottom:18px}
+.group h3{margin:0 0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags button{padding:5px 9px;font:14px/1.3 Consolas,ui-monospace,monospace;background:var(--card);border-left:4px solid var(--c)}
+.tags button[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.answer{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:6px;padding:24px;min-width:0}
+.answer .verdict{color:var(--c);font-weight:700;margin-bottom:4px}
+.why{font-size:18px}
+.trail{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:14px Consolas,ui-monospace,monospace}
+.trail span{border:1px solid var(--line);border-radius:4px;padding:4px 8px}
+.trail i{color:var(--soft);font:13px "Segoe UI",system-ui,sans-serif}
+ol.proof{list-style:none;margin:0;padding:0}
+ol.proof li{display:grid;grid-template-columns:124px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.team{margin-top:40px}
+a{color:inherit}
+.bar{display:grid;grid-template-columns:64px minmax(0,1fr) 32px;gap:10px;align-items:center;margin-bottom:8px}
+.bar i{height:18px;background:var(--told);border-radius:3px}
+.bar b{font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-top:1px solid var(--line)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:760px){.desk{grid-template-columns:1fr}.answer{padding:18px}ol.proof li{grid-template-columns:1fr;gap:0}.hide{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Recall Room</h1>
+<p>Four AI agents handled these food recalls in a simulated warehouse. Pick any lot, shipment or customer to see what they decided and what they had looked at first.</p>
+<div class="cases" id="cases"></div>
+<div class="facts" id="facts"></div>
+<div class="desk"><nav id="list" aria-label="Decisions"></nav><section class="answer" id="answer" aria-live="polite"></section></div>
+<section class="team"><h2>Who did what</h2><div id="team"></div></section>
+<section class="team"><h2>Fewer look-ups once the team had lessons to reuse</h2><div id="bars"></div>
+<p class="soft">Lessons were saved in Meko after case 1. These are four different cases, so this is a good sign, not proof.</p></section>
+<p class="soft" style="margin-top:32px">All companies, lots and shipments are made up. Claude played the four roles, one at a time. Each decision is stored twice: in a ledger where every entry seals the one before it, and as a trace in Meko. The two were compared when this page was built. <a href="https://github.com/yeraymarti444-pixel/recall-room">Code and cases</a>, <a href="video.mp4">video</a>, <a href="slides.pdf">slides</a>.</p>
+</div>
+<script>
+const DATA=/*DATA*/null;
+const GROUPS=[["Held lots","hold_lot","--held"],["Lots ruled out","rule_out","--safe"],["Stopped shipments","stop_shipment","--held"],["Replacements","rebook_shipment,backorder_shipment","--move"],["Customers told","send_recall_notice","--told"],["Closing","close_recall","--told"]];
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p)a in e?e[a]=p[a]:e.setAttribute(a,p[a]);e.append(...k);return e};
+const $=i=>document.getElementById(i);
+const colour=t=>GROUPS.find(g=>g[1].split(",").includes(t))[2];
+let c=0,d=0;
+const title=x=>({rule_out:`Why was lot ${x.subject} left alone?`,hold_lot:`Why was lot ${x.subject} held?`,stop_shipment:`Why was shipment ${x.subject} stopped?`,rebook_shipment:`How was shipment ${x.subject} replaced?`,backorder_shipment:`Why was shipment ${x.subject} not replaced?`,send_recall_notice:`Why was customer ${x.subject} told?`,close_recall:"How was the recall closed?"})[x.tool];
+function draw(){
+  const k=DATA[c],x=k.decisions[d];
+  $("cases").replaceChildren(...DATA.map((q,i)=>el("button",{"aria-pressed":String(i===c),onclick(){c=i;d=start(q);draw()}},q.name)));
+  const same=k.differences.length===0;
+  $("facts").replaceChildren(...[[k.grade.passed?"Passed":"Failed","the warehouse's own checks"],[k.decisions.length,"decisions"],[k.look_ups,"look-ups"],[same?"Matches":k.differences.length+" differences","ledger against Meko"]].map(([a,b])=>el("div",{},el("b",{},String(a))," ",el("span",{className:"soft"},b))));
+  $("list").replaceChildren(...GROUPS.map(([name,tools,col])=>{const rows=k.decisions.map((q,i)=>[q,i]).filter(([q])=>tools.split(",").includes(q.tool));
+    return rows.length?el("div",{className:"group"},el("h3",{},name),el("div",{className:"tags"},...rows.map(([q,i])=>{const b=el("button",{"aria-pressed":String(i===d),onclick(){d=i;draw()}},q.subject);b.style.setProperty("--c",`var(${col})`);return b}))):""}));
+  const a=$("answer");a.style.setProperty("--c",`var(${colour(x.tool)})`);
+  const kids=[el("div",{className:"verdict"},x.verdict),el("h2",{},title(x)),el("p",{className:"why"},x.because)];
+  if(x.trail.length>1)kids.push(el("h3",{},"Repack trail"),el("div",{className:"trail"},...x.trail.flatMap((l,i)=>i?[el("i",{},"repacked into"),el("span",{},l)]:[el("span",{},l)])));
+  kids.push(el("h3",{},"What the agents had looked up"),el("ol",{className:"proof"},...x.evidence.map(q=>el("li",{},el("span",{className:"soft"},`${q.role}, no. ${q.n}`),el("span",{},q.text)))));
+  kids.push(el("p",{className:"soft",style:"margin:18px 0 0"},`Decision ${x.n}, made by ${x.role}. Fingerprint ${x.hash}.`));
+  a.replaceChildren(...kids);
+  $("team").replaceChildren(el("table",{},el("thead",{},el("tr",{},el("th",{},"Agent"),el("th",{},"In its own words"),el("th",{className:"num"},"Look-ups"),el("th",{className:"num hide"},"Lessons reused"))),el("tbody",{},...k.turns.map(q=>el("tr",{},el("td",{},q.role[0].toUpperCase()+q.role.slice(1)),el("td",{},q.reasoning),el("td",{className:"num"},String(q.look_ups)),el("td",{className:"num hide"},String(q.lessons)))))));
+}
+$("bars").replaceChildren(...DATA.map(q=>{const i=el("i");i.style.width=100*q.look_ups/Math.max(...DATA.map(x=>x.look_ups))+"%";return el("div",{className:"bar"},el("span",{},q.name),i,el("b",{},String(q.look_ups)))}));
+const start=q=>q.decisions.reduce((b,x,i)=>x.trail.length>q.decisions[b].trail.length&&x.tool==="hold_lot"?i:b,0);
+d=start(DATA[0]);draw();
+</script>
+</body>
+</html>
