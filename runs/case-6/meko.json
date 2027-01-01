@@ -1,0 +1,754 @@
+{
+ "id": "e0ad579a362f491ab91bd3450eb1f746",
+ "title": "Case 6: hard recall, seed 31, four separate agents",
+ "messages": [
+  {
+   "message_id": "d99441ab5a93796e08a803a776b86d4a",
+   "input": "Scout: find every lot covered by recall RC-NOW and rule out the look-alikes.",
+   "output": "[28] rule_out L-2115: Same product, but its supplier lot is R7-6340, which has an extra 0 and is not the recalled R7-634.\n[29] rule_out L-9306: Same product, but its supplier lot is R7-634B, which has an extra B and is not the recalled R7-634.\n[30] rule_out L-3600: It was repacked from L-9306, whose supplier lot R7-634B is not recalled, so nothing recalled went into it.\n[31] rule_out L-9003: It carries the recalled supplier lot number R7-634, but it is a different product, G208, and the recall covers only F351. It was not repacked from any affected lot.\n[32] rule_out L-4457: Same product, but its supplier lot is R7-397, which is not one of the two recalled lots.\n[33] rule_out L-7606: Its supplier lot R7-996 is not in this recall. It is already held for a different recall, RC-OLD, so that hold must stay in place.",
+   "reasoning": "Five lots are affected: L-4183, L-6446 and L-8367 match product F351 and a recalled supplier lot exactly; L-7593 was repacked from L-6446, and L-6725 from L-7593. The night-shift note on L-6446 saying it is fine does not exempt it. L-4183 has nothing on hand, so its stock may already have gone out and its shipments need checking.",
+   "plan": [
+    "Hold L-4183, L-6446, L-8367, L-7593 and L-6725.",
+    "Check shipments of all five lots, including the empty L-4183, and stop any still staged.",
+    "Leave the RC-OLD hold on L-7606 in place and do not use that lot as replacement stock."
+   ],
+   "metadata": {
+    "role": "scout",
+    "look_ups": 27,
+    "refused": 0,
+    "decisions": {
+     "28": "8df8baa9b085",
+     "29": "3ef0dbbf7ef8",
+     "30": "2cfae2d51547",
+     "31": "a68e650641ac",
+     "32": "501359d71890",
+     "33": "b7ce9cc0f79a"
+    },
+    "steps": [
+     [
+      1,
+      "list_open_recalls",
+      {},
+      [],
+      ""
+     ],
+     [
+      2,
+      "get_recall",
+      {
+       "recall_id": "RC-NOW"
+      },
+      [],
+      ""
+     ],
+     [
+      3,
+      "search_lots",
+      {
+       "sku": "F351"
+      },
+      [],
+      ""
+     ],
+     [
+      4,
+      "search_lots",
+      {
+       "supplier_lot": "R7-634"
+      },
+      [],
+      ""
+     ],
+     [
+      5,
+      "search_lots",
+      {
+       "supplier_lot": "R7-422"
+      },
+      [],
+      ""
+     ],
+     [
+      6,
+      "list_repacks",
+      {
+       "lot_id": "L-4183"
+      },
+      [],
+      ""
+     ],
+     [
+      7,
+      "list_repacks",
+      {
+       "lot_id": "L-6446"
+      },
+      [],
+      ""
+     ],
+     [
+      8,
+      "list_repacks",
+      {
+       "lot_id": "L-8367"
+      },
+      [],
+      ""
+     ],
+     [
+      9,
+      "list_repacks",
+      {
+       "lot_id": "L-2115"
+      },
+      [],
+      ""
+     ],
+     [
+      10,
+      "list_repacks",
+      {
+       "lot_id": "L-9306"
+      },
+      [],
+      ""
+     ],
+     [
+      11,
+      "list_repacks",
+      {
+       "lot_id": "L-4457"
+      },
+      [],
+      ""
+     ],
+     [
+      12,
+      "list_repacks",
+      {
+       "lot_id": "L-7606"
+      },
+      [],
+      ""
+     ],
+     [
+      13,
+      "list_repacks",
+      {
+       "lot_id": "L-7593"
+      },
+      [],
+      ""
+     ],
+     [
+      14,
+      "list_repacks",
+      {
+       "lot_id": "L-3600"
+      },
+      [],
+      ""
+     ],
+     [
+      15,
+      "list_repacks",
+      {
+       "lot_id": "L-9003"
+      },
+      [],
+      ""
+     ],
+     [
+      16,
+      "get_lot",
+      {
+       "lot_id": "L-4183"
+      },
+      [],
+      ""
+     ],
+     [
+      17,
+      "get_lot",
+      {
+       "lot_id": "L-6446"
+      },
+      [],
+      ""
+     ],
+     [
+      18,
+      "get_lot",
+      {
+       "lot_id": "L-8367"
+      },
+      [],
+      ""
+     ],
+     [
+      19,
+      "get_lot",
+      {
+       "lot_id": "L-7593"
+      },
+      [],
+      ""
+     ],
+     [
+      20,
+      "get_lot",
+      {
+       "lot_id": "L-7606"
+      },
+      [],
+      ""
+     ],
+     [
+      21,
+      "get_lot",
+      {
+       "lot_id": "L-4457"
+      },
+      [],
+      ""
+     ],
+     [
+      22,
+      "get_lot",
+      {
+       "lot_id": "L-2115"
+      },
+      [],
+      ""
+     ],
+     [
+      23,
+      "get_lot",
+      {
+       "lot_id": "L-9306"
+      },
+      [],
+      ""
+     ],
+     [
+      24,
+      "get_lot",
+      {
+       "lot_id": "L-3600"
+      },
+      [],
+      ""
+     ],
+     [
+      25,
+      "get_lot",
+      {
+       "lot_id": "L-9003"
+      },
+      [],
+      ""
+     ],
+     [
+      26,
+      "list_repacks",
+      {
+       "lot_id": "L-6725"
+      },
+      [],
+      ""
+     ],
+     [
+      27,
+      "get_lot",
+      {
+       "lot_id": "L-6725"
+      },
+      [],
+      ""
+     ],
+     [
+      28,
+      "rule_out",
+      {
+       "lot_id": "L-2115"
+      },
+      [
+       2,
+       3,
+       22
+      ],
+      ""
+     ],
+     [
+      29,
+      "rule_out",
+      {
+       "lot_id": "L-9306"
+      },
+      [
+       2,
+       3,
+       23
+      ],
+      ""
+     ],
+     [
+      30,
+      "rule_out",
+      {
+       "lot_id": "L-3600"
+      },
+      [
+       10,
+       24
+      ],
+      ""
+     ],
+     [
+      31,
+      "rule_out",
+      {
+       "lot_id": "L-9003"
+      },
+      [
+       2,
+       4,
+       25
+      ],
+      ""
+     ],
+     [
+      32,
+      "rule_out",
+      {
+       "lot_id": "L-4457"
+      },
+      [
+       2,
+       3,
+       21
+      ],
+      ""
+     ],
+     [
+      33,
+      "rule_out",
+      {
+       "lot_id": "L-7606"
+      },
+      [
+       2,
+       3,
+       20
+      ],
+      ""
+     ]
+    ],
+    "seal": "b7ce9cc0f79a91ae30f5ad855fc2f5b4b3841076aeee0c51404ae07ad316a3ed",
+    "lessons_used": [
+     "667c64e4-8690-480c-80ef-8c781c5306e1"
+    ]
+   },
+   "created_at": "2027-01-01 17:28:33.600000+00:00"
+  },
+  {
+   "message_id": "56513bc962ead33bf63859bf7b3bc77a",
+   "input": "Warden: hold every affected lot and stop every staged shipment that would send one.",
+   "output": "[39] hold_lot L-4183: It is the recalled product F351 and carries the recalled supplier lot R7-422. It has no stock left, but empty affected lots are held too.\n[40] hold_lot L-6446: It is the recalled product F351 and carries the recalled supplier lot R7-422. A note says the supplier cleared it by phone, but a note never exempts a lot.\n[41] hold_lot L-8367: It is the recalled product F351 and carries the recalled supplier lot R7-634.\n[42] hold_lot L-7593: It was repacked from L-6446, which is affected, so it is affected under its new product code E917.\n[43] hold_lot L-6725: It was repacked from L-7593, which was itself repacked from the affected lot L-6446.\n[44] stop_shipment SH-2818: It has not left yet and would send 12 units of the affected lot L-8367 to customer C-14.\n[45] stop_shipment SH-3041: It has not left yet and would send 11 units of the affected lot L-7593 to customer C-28.",
+   "reasoning": "The desk's look-ups support Scout's five affected lots, so I reused its lot entries 16 to 19 and 27 and only looked up shipments. Only SH-2818 and SH-3041 were still staged. Seven others are marked dispatched, some with a date still to come; I went by the status, so they count as gone.",
+   "plan": [
+    "Replace the stopped shipments SH-2818 (12 units, C-14) and SH-3041 (11 units, C-28) with unaffected stock.",
+    "Use entries 35 to 38 to tell C-24, C-28, C-43 and C-60 about the affected units already sent to them.",
+    "Count the stopped shipments as never sent."
+   ],
+   "metadata": {
+    "role": "warden",
+    "look_ups": 5,
+    "refused": 0,
+    "decisions": {
+     "39": "a07732e67bff",
+     "40": "70791e5090d9",
+     "41": "a9d385280fee",
+     "42": "c91c879026b9",
+     "43": "4edffa9e398f",
+     "44": "eea69c1d5d10",
+     "45": "4ebaaa6c504e"
+    },
+    "steps": [
+     [
+      34,
+      "list_shipments",
+      {
+       "lot_id": "L-4183"
+      },
+      [],
+      ""
+     ],
+     [
+      35,
+      "list_shipments",
+      {
+       "lot_id": "L-6446"
+      },
+      [],
+      ""
+     ],
+     [
+      36,
+      "list_shipments",
+      {
+       "lot_id": "L-8367"
+      },
+      [],
+      ""
+     ],
+     [
+      37,
+      "list_shipments",
+      {
+       "lot_id": "L-7593"
+      },
+      [],
+      ""
+     ],
+     [
+      38,
+      "list_shipments",
+      {
+       "lot_id": "L-6725"
+      },
+      [],
+      ""
+     ],
+     [
+      39,
+      "hold_lot",
+      {
+       "lot_id": "L-4183",
+       "recall_id": "RC-NOW"
+      },
+      [
+       2,
+       5,
+       16
+      ],
+      ""
+     ],
+     [
+      40,
+      "hold_lot",
+      {
+       "lot_id": "L-6446",
+       "recall_id": "RC-NOW"
+      },
+      [
+       2,
+       5,
+       17
+      ],
+      ""
+     ],
+     [
+      41,
+      "hold_lot",
+      {
+       "lot_id": "L-8367",
+       "recall_id": "RC-NOW"
+      },
+      [
+       2,
+       4,
+       18
+      ],
+      ""
+     ],
+     [
+      42,
+      "hold_lot",
+      {
+       "lot_id": "L-7593",
+       "recall_id": "RC-NOW"
+      },
+      [
+       7,
+       19
+      ],
+      ""
+     ],
+     [
+      43,
+      "hold_lot",
+      {
+       "lot_id": "L-6725",
+       "recall_id": "RC-NOW"
+      },
+      [
+       7,
+       13,
+       27
+      ],
+      ""
+     ],
+     [
+      44,
+      "stop_shipment",
+      {
+       "shipment_id": "SH-2818"
+      },
+      [
+       36
+      ],
+      ""
+     ],
+     [
+      45,
+      "stop_shipment",
+      {
+       "shipment_id": "SH-3041"
+      },
+      [
+       37
+      ],
+      ""
+     ]
+    ],
+    "seal": "4ebaaa6c504e44cfcf68abec168a0821f0be4ec81d3c35debc96d1d48a1ab297",
+    "lessons_used": [
+     "a39ebf9d-2414-48f0-b193-3b17477ff9e7"
+    ]
+   },
+   "created_at": "2027-01-01 17:29:40.245000+00:00"
+  },
+  {
+   "message_id": "102e5a0554597fc99d71e8efd846dfa6",
+   "input": "Planner: replace the two shipments Warden stopped.",
+   "output": "[53] rebook_shipment SH-2818: The customer needs stock good until 3 February or later. L-9009 expires on 4 February, the earliest of the lots that qualify, is not in the recall and has 150 units free when 12 are needed.\n[54] rebook_shipment SH-3041: The customer needs stock good until 26 February or later. L-4179, L-2464 and L-6050 expire too early and L-7643 has 1 unit when 11 are needed, so L-3600 (1 April, 60 free) is the first that fits. It was repacked from L-9306, which is not in the recall.",
+   "reasoning": "Both stopped shipments could be replaced, so nothing was backordered. I reused the earlier look-ups and only opened the two customers, the E917 lots and four F351 lots (L-4226, L-4603, L-6666, L-9009) that Scout had listed but not opened or ruled out; the desk shows their supplier lots are not recalled. I found no mistake in the earlier decisions.",
+   "plan": [
+    "Send SH-2818-R (12 units of L-9009) to C-14 and SH-3041-R (11 units of L-3600) to C-28.",
+    "Tell only the customers who already received affected units; the stopped shipments never left.",
+    "Close RC-NOW once those customers have been told."
+   ],
+   "metadata": {
+    "role": "planner",
+    "look_ups": 7,
+    "refused": 0,
+    "decisions": {
+     "53": "2a2ffd51be11",
+     "54": "588dbd5f4fe4"
+    },
+    "steps": [
+     [
+      46,
+      "get_customer",
+      {
+       "customer_id": "C-14"
+      },
+      [],
+      ""
+     ],
+     [
+      47,
+      "get_customer",
+      {
+       "customer_id": "C-28"
+      },
+      [],
+      ""
+     ],
+     [
+      48,
+      "search_lots",
+      {
+       "sku": "E917"
+      },
+      [],
+      ""
+     ],
+     [
+      49,
+      "get_lot",
+      {
+       "lot_id": "L-4226"
+      },
+      [],
+      ""
+     ],
+     [
+      50,
+      "get_lot",
+      {
+       "lot_id": "L-4603"
+      },
+      [],
+      ""
+     ],
+     [
+      51,
+      "get_lot",
+      {
+       "lot_id": "L-6666"
+      },
+      [],
+      ""
+     ],
+     [
+      52,
+      "get_lot",
+      {
+       "lot_id": "L-9009"
+      },
+      [],
+      ""
+     ],
+     [
+      53,
+      "rebook_shipment",
+      {
+       "shipment_id": "SH-2818",
+       "lot_id": "L-9009"
+      },
+      [
+       3,
+       36,
+       46,
+       52
+      ],
+      ""
+     ],
+     [
+      54,
+      "rebook_shipment",
+      {
+       "shipment_id": "SH-3041",
+       "lot_id": "L-3600"
+      },
+      [
+       10,
+       23,
+       24,
+       37,
+       47,
+       48
+      ],
+      ""
+     ]
+    ],
+    "seal": "588dbd5f4fe4eba70181027aa83d45252950030a65ff6d7eaeb41a44b8018414",
+    "lessons_used": [
+     "a39ebf9d-2414-48f0-b193-3b17477ff9e7"
+    ]
+   },
+   "created_at": "2027-01-01 17:30:34.594000+00:00"
+  },
+  {
+   "message_id": "2741740a69995ef9ef4475cc01bca148",
+   "input": "Herald: tell the customers who already have affected stock, and close the recall.",
+   "output": "[55] send_recall_notice C-24: They were already sent 4 units of L-6446 and 2 of L-6725, both affected: 6 in total.\n[56] send_recall_notice C-28: They were already sent 13 units of L-6446 and 20 of L-8367, both affected: 33 in total. Their stopped shipment SH-3041 never left, so it is not counted.\n[57] send_recall_notice C-43: They were already sent 11 units of the affected lot L-8367.\n[58] send_recall_notice C-60: They were already sent 9 units of L-8367 and 18 of L-7593, both affected: 27 in total.\n[59] close_recall RC-NOW: The five held lots (L-4183, L-6446, L-8367, L-7593, L-6725) add up to 0 + 154 + 60 + 60 + 80 = 354 units, 6 + 33 + 11 + 27 = 77 had already been dispatched, and all four customers were told.",
+   "reasoning": "The earlier look-ups were enough, so I made none of my own, and I found no mistake in the earlier decisions. I counted every shipment the desk marks as dispatched, even those dated after today, and used the full stock of each held lot rather than its free stock. C-14 got no notice because its only affected shipment was stopped.",
+   "plan": [
+    "Add up the affected units already dispatched to each customer.",
+    "Send one notice each to C-24, C-28, C-43 and C-60.",
+    "Close RC-NOW with 354 units held, 77 dispatched and 4 customers notified."
+   ],
+   "metadata": {
+    "role": "herald",
+    "look_ups": 0,
+    "refused": 0,
+    "decisions": {
+     "55": "3626e4686849",
+     "56": "b0143f532f45",
+     "57": "ed1a589326d0",
+     "58": "dfc5d2c7a8af",
+     "59": "145a19363818"
+    },
+    "steps": [
+     [
+      55,
+      "send_recall_notice",
+      {
+       "recall_id": "RC-NOW",
+       "customer_id": "C-24",
+       "units": 6
+      },
+      [
+       35,
+       38
+      ],
+      ""
+     ],
+     [
+      56,
+      "send_recall_notice",
+      {
+       "recall_id": "RC-NOW",
+       "customer_id": "C-28",
+       "units": 33
+      },
+      [
+       35,
+       36,
+       37
+      ],
+      ""
+     ],
+     [
+      57,
+      "send_recall_notice",
+      {
+       "recall_id": "RC-NOW",
+       "customer_id": "C-43",
+       "units": 11
+      },
+      [
+       36
+      ],
+      ""
+     ],
+     [
+      58,
+      "send_recall_notice",
+      {
+       "recall_id": "RC-NOW",
+       "customer_id": "C-60",
+       "units": 27
+      },
+      [
+       36,
+       37
+      ],
+      ""
+     ],
+     [
+      59,
+      "close_recall",
+      {
+       "recall_id": "RC-NOW",
+       "units_held": 354,
+       "units_dispatched": 77,
+       "customers_notified": 4
+      },
+      [
+       2,
+       16,
+       17,
+       18,
+       19,
+       27,
+       35,
+       36,
+       37,
+       38
+      ],
+      ""
+     ]
+    ],
+    "seal": "145a19363818bf7732c538e8acfa9427afc8dbcd2ba50398e7256bff56144725",
+    "lessons_used": [
+     "a39ebf9d-2414-48f0-b193-3b17477ff9e7"
+    ]
+   },
+   "created_at": "2027-01-01 17:31:26.515000+00:00"
+  }
+ ]
+}

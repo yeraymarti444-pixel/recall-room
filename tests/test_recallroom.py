@@ -7,7 +7,7 @@ from recallroom.desk import Case
 from recallroom.handoff import restore
 from recallroom.report import audit, compare, explain, summary
 
-RUNS = [f"runs/case-{n}" for n in (1, 2, 3, 4, 5)]
+RUNS = [f"runs/case-{n}" for n in (1, 2, 3, 4, 5, 6)]
 
 
 @pytest.fixture

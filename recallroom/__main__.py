@@ -1,4 +1,4 @@
-"""python -m recallroom open | act | handoff | restore | grade | why | audit | report"""
+"""python -m recallroom open | act | log | handoff | restore | grade | why | audit | report"""
 
 from __future__ import annotations
 
@@ -7,9 +7,9 @@ import json
 import sys
 from pathlib import Path
 
-from .desk import ROLES, Case
+from .desk import READS, ROLES, Case
 from .handoff import handoff, restore
-from .report import audit, explain, write_report
+from .report import audit, explain, look_up, write_report
 
 
 def main() -> int:
@@ -38,6 +38,8 @@ def main() -> int:
     seven.add_argument("case")
     eight = commands.add_parser("audit", help="print a plain-text audit report of the case")
     eight.add_argument("case")
+    nine = commands.add_parser("log", help="print every look-up so far in plain words, with its number, so nobody repeats one")
+    nine.add_argument("case")
     args = parser.parse_args()
 
     if args.command == "open":
@@ -50,6 +52,10 @@ def main() -> int:
                 a = json.loads(line)
                 entry = case.act(args.role, a["tool"], a.get("arguments"), a.get("because", ""), a.get("evidence"))
                 print(entry["n"], json.dumps(entry["answer"]["result"] if entry["answer"]["ok"] else entry["answer"]))
+    elif args.command == "log":
+        for e in Case(args.case).entries:
+            if e["tool"] in READS and e["answer"]["ok"]:
+                print(e["n"], e["role"], look_up(e))
     elif args.command == "handoff":
         print(json.dumps(handoff(Case(args.case), args.role), indent=1))
     elif args.command == "restore":

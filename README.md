@@ -72,6 +72,13 @@ The agents work at a desk (`recallroom/desk.py`) that enforces three things in c
 `runs/*/meko.json` is what Meko returned when we read the traces back. The report compares it with the
 ledger, decision by decision.
 
+## Four separate agents
+
+One Claude chat played every role in cases 1 to 5. In case 6, four separate Claude agents took the roles,
+one after another. Each started with an empty context, its file from `.claude/agents` and the warehouse's
+rules, and was told not to open the rest of the repository. They shared only the desk's look-ups
+(`python -m recallroom log CASE`) and what was saved in Meko. None of their steps was refused, and the case passed.
+
 ## A lost case comes back from Meko
 
 In case 5 we deleted the ledger on purpose after Warden had finished. Each turn in Meko also holds the
@@ -108,19 +115,21 @@ so this shows the fix worked for them, not for every question.
 | 3 | yes | 20 | 27 | yes |
 | 4 | yes | 18 | 29 | yes |
 | 5 | yes | 17 | 25 | yes |
+| 6, four separate agents | yes | 20 | 39 | yes |
 
-All 97 decisions match between Meko and the ledger. A case passes on the warehouse's final records,
+All 117 decisions match between Meko and the ledger. A case passes on the warehouse's final records,
 never on what the agents say.
 
 ## Limits
 
-- Claude played all four roles, one at a time in a single chat, through Meko's connector. The agent
-  files describe that way of working; they have not been run as separate Claude Code agents yet.
-- Five different cases, one run each. Fewer look-ups after case 1 is a good sign, not proof, and
-  practice within the same chat may explain part of it.
+- Only case 6 was run by separate agents, and only once. They needed 39 look-ups: fewer than the 50 of
+  case 1, more than the 25 to 31 of cases 2 to 5. So part of that earlier drop was probably
+  practice within one chat.
+- Every agent is Claude. We have not tried other models.
 - The warehouse is simulated: [RecallDesk](https://github.com/yeraymarti444-pixel/recalldesk), our
   earlier project, first published for another hackathon in December 2026. The desk, the agents, the
   Meko integration and the audit page are new.
-- Token use was not measured.
+- Token use was only seen as a total in case 6: about 402,000 tokens for the four agents together, including
+  everything each one loads when it starts. Cases 1 to 5 were not measured.
 
 Made by Yeray Martí Ramis with the help of Claude. The video's voice is synthetic (Kokoro). MIT license.
